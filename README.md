@@ -1,6 +1,14 @@
 # Froglabs Inc.
 
-Froglabs Inc. is a dynamic, frog-themed e-commerce web application for browsing exotic frogs, managing a shopping cart, and completing a simulated checkout. The project demonstrates PHP sessions, user authentication, PDO database access, cart state, responsive Bootstrap UI, and persistent light/dark mode preferences.
+A dynamic, frog-themed e-commerce web application for browsing exotic frogs, managing a shopping cart, and completing a simulated checkout. The project demonstrates PHP sessions, user authentication, database-backed products, and persistent light/dark themes.
+
+[![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![CSS](https://img.shields.io/badge/CSS3-Styles-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![HTML](https://img.shields.io/badge/HTML5-Markup-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.2-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![License](https://img.shields.io/badge/License-Unspecified-lightgrey?style=flat-square)](#license)
 
 ## Preview
 
@@ -98,19 +106,9 @@ Start **Apache** and **MySQL** from the XAMPP control panel.
 
 ### 4. Create the database
 
-Open phpMyAdmin and import:
+Open phpMyAdmin and import `db_init.sql`. This script creates the `froglabs_shop` database, the `products` table, and initial frog product records.
 
-```text
-db_init.sql
-```
-
-This script creates:
-
-- Database: `froglabs_shop`
-- Table: `products`
-- Initial frog product records
-
-The SQL script does not create the `users` table required by authentication. Create it with the following SQL before using login and signup:
+The SQL script does not create the `users` table required by authentication. Create it before using login and signup:
 
 ```sql
 CREATE TABLE users (
@@ -125,29 +123,20 @@ CREATE TABLE users (
 
 ### 5. Verify database settings
 
-The PHP files use the following default connection settings:
+The PHP files use these default connection settings:
 
-```php
+```text
 Host:     localhost
 Database: froglabs_shop
 Username: root
 Password: (empty)
 ```
 
-If your MySQL account uses different credentials or host settings, update the PDO connection in:
-
-- `Froglabs.php`
-- `auth.php`
-- `cart.php`
-- `checkout.php`
+If your MySQL account uses different credentials or host settings, update the PDO connection in `Froglabs.php`, `auth.php`, `cart.php`, and `checkout.php`.
 
 ### 6. Open the application
 
-Visit:
-
-```text
-http://localhost/Ecommerce/Froglabs.php
-```
+Visit `http://localhost/Ecommerce/Froglabs.php`.
 
 ## Authentication
 
@@ -215,7 +204,7 @@ Checkout is currently a demonstration flow:
 - It displays a success state but does not create a persistent order record
 - It does not process payments or integrate a payment gateway
 
-This makes the project suitable for a class assignment or UI prototype, but it should not be used for real transactions until payment, order persistence, inventory, validation, and security requirements are implemented.
+This makes the project suitable for a class assignment or UI prototype, but it should not be used for real transactions until payment processing, order persistence, inventory management, validation, and security requirements are implemented.
 
 ## Security Notes
 
